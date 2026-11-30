@@ -1,6 +1,6 @@
 # Daftar file STL ARTA-C
 
-Aturan nama: **nomor kelompok - huruf urutan _ nama part**. Semua file sudah diaudit (satu bagian utuh, 0 non-manifold, tanpa permukaan dobel). 25 lubang baut dinding sudah diuji bertemu pasangannya.
+Aturan nama: **nomor kelompok - huruf urutan _ nama part**. Total 40 file STL (pembaruan 29 Nov 2026). Semua file sudah diaudit (satu bagian utuh, 0 non-manifold, tanpa permukaan dobel). 25 lubang baut dinding sudah diuji bertemu pasangannya.
 
 ## Kotak (dinding), sambungan tab/puzzle antar dinding
 | File | Isi |
@@ -21,7 +21,7 @@ Aturan nama: **nomor kelompok - huruf urutan _ nama part**. Semua file sudah dia
 - 02-D_sudut_atas_kiri
 
 ## Mekanisme wadah
-09_braket_servo1, 10_gear_G1 (44T, PETG), 11_gear_G2 (36T + 12T, PETG), 12_spacer_G2, 13_pemandu_kiri, 14_pemandu_kanan, 15_landasan
+09_braket_servo1, 10_gear_G1 (44T, PETG), 11_gear_G2 (36T + 12T + spacer menyatu, PETG, tinggi 31,9 mm), 13_pemandu_kiri, 14_pemandu_kanan, 15_landasan
 
 ## Wadah
 - 19_wadah_belakang (dengan rack), 20_wadah_depan (28 jendela)
@@ -29,16 +29,31 @@ Aturan nama: **nomor kelompok - huruf urutan _ nama part**. Semua file sudah dia
 
 ## Layar dan sensor
 - 17_klem_layar (4 pcs: 2 pendek di sisi USB layar, 2 panjang di seberangnya)
-- 21_kantong_jari (PLA hitam)
+- 21_kantong_jari (PLA hitam): kantong papan MAX30102 20,5 × 15,5 mm, bantalan 0,6 mm, bukaan chip 6,6 × 6,6 mm
 
-## Belum didesain ulang, jangan dicetak dulu
-03_rel_kereta, 05_pelatuk, 06_engkol_servo3, 07_tuas_servo2, 08_braket_servo2, 16_corong_baki. Kereta (04) belum ada.
+## Mekanisme pelatuk (siap cetak)
+03_rel_kereta (tetap), 04_kereta, 05_pelatuk, 06_engkol_servo3, 07_tuas_servo2, 08_braket_servo2.
+- Servo 3 digantung di kereta (kuping servo dijepit 2 sekrup M2 ke pelat kereta), engkol ber-sekrup M2 di spline, pin = 26-C_pin_pelatuk cetak (poros Ø3,3 mm masuk lubang engkol Ø3,5 mm dengan lem CA, kepala Ø6 mm menahan pelatuk, tanpa baut dan ring).
+- Servo 2 di bawah wadah (braket 08, 2 sekrup ke dinding belakang + 2 sekrup M2 ke kuping), tuas 07 panjang dengan pin tegak yang masuk alur di kereta.
+
+## Corong baki (kaplet jatuh)
+- 16-A_talang_belakang: talang miring di belakang wadah, menampung kaplet dari landasan (rebah, tanpa support)
+- 16-B_luncur_depan: peluncur selebar lubang keluar di 01-E (sudah dilebarkan), plus awal talang. Sambung ke 16-A dengan lem di x = 50,2 mm
 
 ## Batas firmware servo 1
-Maksimum 158 derajat (di atas ±160 ujung bawah wadah menabrak blok sudut kanan bawah). Baris 1 ≈ 21°, +21,53° per baris, baris 7 ≈ 150°.
+Maksimum 152 derajat (di atas itu wadah menabrak braket servo 2). Baris 1 ≈ 21°, +21,53° per baris, baris 7 ≈ 150°.
 
 ## Data servo MG90S (hasil ukur jangka sorong)
 - Badan 22,5 x 11,5 mm, tinggi dasar sampai atas badan 24 mm, tinggi total sampai ujung gerigi 28 mm
 - Kuping: tebal 2 mm, total 32 mm, lubang bulat Ø3 mm, dasar badan sampai atas kuping 19,5 mm
-- Lingkaran hitam di atas badan Ø11 mm (menempel di ujung badan), gerigi logam Ø4,5 mm, pusat poros 5,5 mm dari ujung badan
-- 09_braket_servo1 sudah disesuaikan: jendela badan 23,0 x 12,0 mm, poros tepat pada pusat G1. Jarak antar lubang kuping masih perkiraan 27,8 mm
+- Lingkaran hitam di atas badan Ø11 mm (menempel di ujung badan), gerigi logam (ujung putar) Ø5,0 mm, tinggi 3,5 mm di atas lingkaran Ø11 mm (total 5,5 mm dari ujung badan)
+- 09_braket_servo1 sudah disesuaikan: jendela badan 23,6 x 12,0 mm (kabel di samping bawah servo membuat panjang total 23 mm; jendela 08 dan celah badan di 04 juga dilebarkan), poros tepat pada pusat G1. Jarak antar lubang kuping masih perkiraan 27,8 mm
+
+
+## Part tambahan
+- 27_baut_cetak_M3x10: 12 baut cetak M3 x 10 countersink untuk dinding belakang (satu plat 4 x 3, kepala di bawah)
+
+- 27-B_paku_cetak_M3x10: 12 paku cetak (alternatif baut, dilem) untuk dinding belakang, satu plat 4 x 3
+- 22_penahan_talang: rak datar penahan horizontal untuk sirip talang 16-A (slot menjepit 4 sirip). Cetak rebah, tanpa support. Lem ke sirip dengan Altco
+- 27-C_paku_poros_G2: 4 paku poros G2 (pengganti M3 x 45 + mur), ujung kait belah, cetak rebah, lem Altco hanya di leher dinding
+- 23_penutup_max30102: 2 sumbat penutup kantong papan MAX30102 (pelat seperti papan + kotak penutup kabel di bawah, cetak muka papan di bawah)

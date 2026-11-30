@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 1120" width="1800" height="1120" font-family="DejaVu Sans, Arial, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+  <rect width="1800" height="1120" fill="#ffffff"/>
+  <text x="40" y="52" font-size="30" font-weight="bold" fill="#111827">ARTA-C Portable v2: diagram pengkabelan (usulan, 29 Nov 2026)</text>
+  <text x="40" y="82" font-size="17" fill="#4b5563">Tanpa PCA9685. Servo langsung ke pin ESP32-CAM. Rel daya 5,11 V dari XL6009. Semua GND disatukan. Warna: merah = 5 V, jingga = baterai, biru = I2C, hijau = sinyal, hitam = GND.</text>
+
+  <!-- POWER CHAIN -->
+  <text x="40" y="130" font-size="20" font-weight="bold" fill="#c2410c">1. Jalur daya</text>
+
+  <rect x="40" y="150" width="190" height="90" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="3"/>
+  <text x="135" y="188" font-size="19" font-weight="bold" text-anchor="middle" fill="#9a3412">USB-C</text>
+  <text x="135" y="214" font-size="13" text-anchor="middle" fill="#9a3412">5 V, lubang 01-G</text>
+
+  <rect x="290" y="150" width="230" height="90" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="3"/>
+  <text x="405" y="184" font-size="17" font-weight="bold" text-anchor="middle" fill="#9a3412">TP4056 + proteksi</text>
+  <text x="405" y="210" font-size="15" text-anchor="middle" fill="#9a3412">IN+/IN- dari USB-C</text>
+  <text x="405" y="230" font-size="15" text-anchor="middle" fill="#9a3412">B+/B- ke baterai</text>
+
+  <rect x="580" y="150" width="250" height="90" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="3"/>
+  <text x="705" y="184" font-size="19" font-weight="bold" text-anchor="middle" fill="#9a3412">LiPo 2 x 803040</text>
+  <text x="705" y="210" font-size="15" text-anchor="middle" fill="#9a3412">paralel, +/+ dan -/-</text>
+  <text x="705" y="230" font-size="15" text-anchor="middle" fill="#9a3412">samakan tegangan dulu</text>
+
+  <rect x="890" y="150" width="190" height="90" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="3"/>
+  <text x="985" y="184" font-size="19" font-weight="bold" text-anchor="middle" fill="#9a3412">Saklar geser</text>
+  <text x="985" y="210" font-size="15" text-anchor="middle" fill="#9a3412">di jalur B+ ke XL6009</text>
+  <text x="985" y="230" font-size="15" text-anchor="middle" fill="#9a3412">cek rating arus (min 2 A)</text>
+
+  <rect x="1140" y="150" width="240" height="90" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="3"/>
+  <text x="1260" y="184" font-size="19" font-weight="bold" text-anchor="middle" fill="#991b1b">XL6009 step-up</text>
+  <text x="1260" y="210" font-size="15" text-anchor="middle" fill="#991b1b">output disetel 5,11 V</text>
+  <text x="1260" y="230" font-size="15" text-anchor="middle" fill="#991b1b">ukur sebelum disambung</text>
+
+  <g stroke="#ea580c" stroke-width="4" fill="none">
+    <line x1="230" y1="195" x2="290" y2="195"/>
+    <line x1="520" y1="195" x2="580" y2="195"/>
+    <line x1="830" y1="195" x2="890" y2="195"/>
+    <line x1="1080" y1="195" x2="1140" y2="195"/>
+  </g>
+
+  <!-- 5V RAIL -->
+  <line x1="1380" y1="195" x2="1480" y2="195" stroke="#dc2626" stroke-width="5"/>
+  <line x1="1480" y1="195" x2="1480" y2="330" stroke="#dc2626" stroke-width="5"/>
+  <line x1="120" y1="330" x2="1700" y2="330" stroke="#dc2626" stroke-width="7"/>
+  <text x="1500" y="270" font-size="18" font-weight="bold" fill="#dc2626">rel 5,11 V</text>
+
+  <!-- capacitor -->
+  <line x1="1400" y1="330" x2="1400" y2="372" stroke="#dc2626" stroke-width="4"/>
+  <line x1="1378" y1="372" x2="1422" y2="372" stroke="#111827" stroke-width="5"/>
+  <line x1="1378" y1="386" x2="1422" y2="386" stroke="#111827" stroke-width="5"/>
+  <line x1="1400" y1="386" x2="1400" y2="430" stroke="#111827" stroke-width="4"/>
+  <text x="1430" y="376" font-size="16" fill="#111827">470 uF 50 V</text>
+  <text x="1430" y="398" font-size="14" fill="#4b5563">dekat titik cabang servo dan CAM</text>
+  <text x="1430" y="418" font-size="14" fill="#4b5563">pita putih (-) ke GND</text>
+
+  <!-- GND bus -->
+  <line x1="120" y1="1050" x2="1700" y2="1050" stroke="#111827" stroke-width="7"/>
+  <text x="130" y="1085" font-size="18" font-weight="bold" fill="#111827">GND bersama (baterai -, XL6009 OUT-, CYD, CAM, servo, sensor)</text>
+  <line x1="1400" y1="430" x2="1400" y2="1050" stroke="#111827" stroke-width="3" stroke-dasharray="2 6"/>
+
+  <!-- CYD -->
+  <text x="40" y="318" font-size="20" font-weight="bold" fill="#1d4ed8">2. CYD (ESP32-2432S028): layar, jadwal, MAX30102</text>
+  <rect x="120" y="400" width="400" height="360" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="3"/>
+  <text x="320" y="440" font-size="21" font-weight="bold" text-anchor="middle" fill="#1e3a8a">ESP32-2432S028 (CYD)</text>
+  <text x="320" y="468" font-size="15" text-anchor="middle" fill="#1e3a8a">layar 2,8" sentuh, otak jadwal</text>
+  <text x="140" y="520" font-size="17" fill="#1e3a8a">VIN (5 V) dari rel</text>
+  <text x="140" y="560" font-size="17" fill="#1e3a8a">CN1 IO27 = SDA</text>
+  <text x="140" y="600" font-size="17" fill="#1e3a8a">CN1 IO22 = SCL</text>
+  <text x="140" y="640" font-size="17" fill="#1e3a8a">CN1 3V3 dan GND</text>
+  <text x="140" y="690" font-size="15" fill="#4b5563">speaker bawaan (IO26) untuk bunyi pengingat</text>
+  <text x="140" y="716" font-size="15" fill="#4b5563">buzzer terpisah tidak wajib</text>
+  <line x1="320" y1="330" x2="320" y2="400" stroke="#dc2626" stroke-width="4"/>
+  <line x1="320" y1="760" x2="320" y2="1050" stroke="#111827" stroke-width="3"/>
+
+  <!-- MAX30102 -->
+  <rect x="640" y="500" width="300" height="190" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="3"/>
+  <text x="790" y="540" font-size="20" font-weight="bold" text-anchor="middle" fill="#1e3a8a">MAX30102</text>
+  <text x="790" y="568" font-size="15" text-anchor="middle" fill="#1e3a8a">20,5 x 15,5 mm, di kantong jari 21</text>
+  <text x="660" y="606" font-size="16" fill="#1e3a8a">VIN = 3V3</text>
+  <text x="660" y="632" font-size="16" fill="#1e3a8a">SDA, SCL, GND</text>
+  <text x="660" y="658" font-size="15" fill="#4b5563">INT tidak dipakai (boleh kosong)</text>
+  <line x1="520" y1="560" x2="640" y2="560" stroke="#2563eb" stroke-width="4"/>
+  <line x1="520" y1="600" x2="640" y2="600" stroke="#2563eb" stroke-width="4"/>
+  <line x1="520" y1="640" x2="640" y2="640" stroke="#2563eb" stroke-width="4"/>
+  <line x1="790" y1="690" x2="790" y2="1050" stroke="#111827" stroke-width="3"/>
+
+  <!-- CAM -->
+  <text x="1010" y="318" font-size="20" font-weight="bold" fill="#15803d">3. ESP32-CAM: servo, DHT22, kamera</text>
+  <rect x="1000" y="400" width="360" height="360" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="3"/>
+  <text x="1180" y="440" font-size="21" font-weight="bold" text-anchor="middle" fill="#14532d">ESP32-CAM</text>
+  <text x="1180" y="468" font-size="15" text-anchor="middle" fill="#14532d">pengendali servo, DHT22, wajah</text>
+  <text x="1020" y="520" font-size="17" fill="#14532d">5V dari rel</text>
+  <text x="1020" y="560" font-size="17" fill="#14532d">GPIO13 = servo 1 (wadah)</text>
+  <text x="1020" y="600" font-size="17" fill="#14532d">GPIO14 = servo 2 (kereta)</text>
+  <text x="1020" y="640" font-size="17" fill="#14532d">GPIO15 = servo 3 (pelatuk)</text>
+  <text x="1020" y="680" font-size="17" fill="#14532d">GPIO2 = DHT22 data</text>
+  <text x="1020" y="722" font-size="14" fill="#4b5563">hindari GPIO 0, 4, 12, 16 (boot, flash, PSRAM)</text>
+  <line x1="1180" y1="330" x2="1180" y2="400" stroke="#dc2626" stroke-width="4"/>
+  <line x1="1180" y1="760" x2="1180" y2="1050" stroke="#111827" stroke-width="3"/>
+
+  <!-- ESP-NOW -->
+  <path d="M520 450 C 700 380, 860 380, 1000 450" fill="none" stroke="#7c3aed" stroke-width="4" stroke-dasharray="12 8"/>
+  <text x="760" y="372" font-size="17" font-weight="bold" text-anchor="middle" fill="#6d28d9">ESP-NOW (nirkabel)</text>
+
+  <!-- servos -->
+  <text x="1420" y="470" font-size="20" font-weight="bold" fill="#15803d">Servo MG90S</text>
+  <rect x="1440" y="500" width="300" height="76" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="3"/>
+  <text x="1590" y="533" font-size="17" font-weight="bold" text-anchor="middle" fill="#14532d">Servo 1: wadah naik turun</text>
+  <text x="1590" y="559" font-size="14" text-anchor="middle" fill="#14532d">sinyal GPIO13, V+ rel, GND</text>
+  <rect x="1440" y="600" width="300" height="76" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="3"/>
+  <text x="1590" y="633" font-size="17" font-weight="bold" text-anchor="middle" fill="#14532d">Servo 2: kereta kiri kanan</text>
+  <text x="1590" y="659" font-size="14" text-anchor="middle" fill="#14532d">sinyal GPIO14, V+ rel, GND</text>
+  <rect x="1440" y="700" width="300" height="76" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="3"/>
+  <text x="1590" y="733" font-size="17" font-weight="bold" text-anchor="middle" fill="#14532d">Servo 3: pelatuk</text>
+  <text x="1590" y="759" font-size="14" text-anchor="middle" fill="#14532d">sinyal GPIO15, V+ rel, GND</text>
+  <g stroke="#16a34a" stroke-width="3" fill="none">
+    <polyline points="1360,560 1410,560 1410,520 1440,520"/>
+    <polyline points="1360,600 1420,600 1420,620 1440,620"/>
+    <polyline points="1360,640 1430,640 1430,720 1440,720"/>
+  </g>
+  <g stroke="#dc2626" stroke-width="3">
+    <line x1="1700" y1="330" x2="1700" y2="500"/>
+    <line x1="1700" y1="576" x2="1700" y2="600"/>
+    <line x1="1700" y1="676" x2="1700" y2="700"/>
+  </g>
+  <text x="1590" y="802" font-size="14" text-anchor="middle" fill="#4b5563">servo digerakkan satu per satu (firmware)</text>
+  <text x="1590" y="822" font-size="14" text-anchor="middle" fill="#4b5563">agar arus puncak kecil</text>
+  <line x1="1590" y1="830" x2="1590" y2="1050" stroke="#111827" stroke-width="3"/>
+
+  <!-- DHT22 -->
+  <rect x="1000" y="800" width="360" height="190" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="3"/>
+  <text x="1180" y="838" font-size="20" font-weight="bold" text-anchor="middle" fill="#14532d">DHT22 (sensor saja)</text>
+  <text x="1020" y="874" font-size="16" fill="#14532d">pin 1 VCC = 3V3 (dari pin 3V3 CAM)</text>
+  <text x="1020" y="900" font-size="16" fill="#14532d">pin 2 DATA = GPIO2</text>
+  <text x="1020" y="926" font-size="16" fill="#14532d">resistor 10 kOhm: DATA ke 3V3</text>
+  <text x="1020" y="952" font-size="16" fill="#14532d">pin 4 GND</text>
+  <text x="1020" y="978" font-size="14" fill="#4b5563">lepas DATA dari GPIO2 saat memprogram CAM</text>
+  <line x1="1180" y1="760" x2="1180" y2="800" stroke="#16a34a" stroke-width="3"/>
+
+  <!-- notes -->
+  <rect x="120" y="790" width="760" height="200" rx="12" fill="#f9fafb" stroke="#9ca3af" stroke-width="2"/>
+  <text x="140" y="822" font-size="18" font-weight="bold" fill="#111827">Catatan penting</text>
+  <text x="140" y="852" font-size="15" fill="#374151">- XL6009 resminya butuh input minimal 5 V. Dari LiPo 3,0-3,7 V uji dulu dengan beban servo.</text>
+  <text x="140" y="878" font-size="15" fill="#374151">- Arus puncak sekitar 1,4 A di 5 V (sekitar 2,3 A dari baterai). Cek rating saklar dan kabel.</text>
+  <text x="140" y="904" font-size="15" fill="#374151">- Setel XL6009 ke 5,11 V tanpa beban, baru sambungkan CYD, CAM, dan servo.</text>
+  <text x="140" y="930" font-size="15" fill="#374151">- Servo dan kamera berbagi rel yang sama, jadi kapasitor harus dekat percabangan.</text>
+  <text x="140" y="956" font-size="15" fill="#374151">- Pemetaan pin adalah usulan. Ubah di firmware bila diganti, tulis di WIRING.md.</text>
+  <text x="140" y="982" font-size="15" fill="#374151">- Diagram lama rakit/diagram_kabel.png (PCA9685, IP5306) sudah tidak berlaku.</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo1MjRiZDcxZC02YzViLTRmYjUtYjdlNC0wZGY4OGIyNTg1ODYAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaBcn2nMIo4jtHo4DinDK9psAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo2ZWFmYTFlOS0wMjA4LTRhNTItOGI1Mi0zNDMyZDExNWVlODRscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNo2MfnI3RcsRnIIlO/ueo+3gAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggQWPq8OlY02YbpLdx0RDzMGND0EB6RBzLojdiBFrD4AikZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaGzTDHlL9A5bnIWWIP3eF7AAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIDdQ3jOOYkVf4Ygrq8+HqiocO8CFmePj/lOIpc9qD5eoZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GS1WZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjUyNGJkNzFkLTZjNWItNGZiNS1iN2U0LTBkZjg4YjI1ODU4Ni9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjE4MWUwYzQ3LTE0ZGMtNGRiZS05YmI0LTlmYzVhMjdkYjdlOXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCBBY+rw6VjTZhukt3HREPMwY0PQQHpEHMuiN2IEWsPgCKJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggRU/MdLS1vv/JLVi4Z8iyISk7ZWX/UAsA2mKUwRLaWMmiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggYBg2ltoGOF2NWJ/7BoIyx3+jPe9spkEBHbnRUwb8AxZ0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQC2jXk1NIIIxXNc24/IfKhrNnDs7LDcZLAAVeCJabslfzyThuY2EUL1s9KC6JKu9nbIlDULUeFhw2d8rp/NoPhk=</c2pa:manifest></metadata></svg>
